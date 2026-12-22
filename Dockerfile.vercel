@@ -66,7 +66,8 @@ $dbSecret = vercel_wp_setting('WP_DB_PASSWORD');
 define('DB_PASSWORD', $dbSecret);
 define('DB_HOST', vercel_wp_setting('WP_DB_HOST'));
 define('DB_CHARSET', 'utf8mb4');
-define('DB_COLLATE', '');
+// TiDB supports 0900_ai_ci but not the unicode_520_ci alias that WordPress would otherwise infer.
+define('DB_COLLATE', 'utf8mb4_0900_ai_ci');
 define('MYSQL_CLIENT_FLAGS', MYSQLI_CLIENT_SSL | MYSQLI_CLIENT_SSL_VERIFY_SERVER_CERT);
 // Signing keys are stable across instances, independent per purpose, and derived from a dedicated high-entropy runtime secret.
 $authSecret = vercel_wp_setting('WP_AUTH_SECRET');
