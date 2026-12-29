@@ -12,6 +12,8 @@
         Referrer-Policy strict-origin-when-cross-origin
         -Server
     }
+    @static path *.css *.js *.gif *.png *.jpg *.svg *.woff *.woff2
+    header @static Cache-Control "public, max-age=604800"
     respond /healthz "OK" 200
     @blocked path /wp-admin/install.php* /wp-admin/setup-config.php* /wp-config.php* /wp-config-sample.php* /xmlrpc.php* /readme.html /license.txt /.git/* /.htaccess
     respond @blocked 404
