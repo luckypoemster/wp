@@ -1,0 +1,19 @@
+{
+    auto_https off
+    admin off
+    persist_config off
+    frankenphp
+}
+:{$PORT:80} {
+    root * /app
+    encode gzip
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy strict-origin-when-cross-origin
+        -Server
+    }
+    respond /healthz "OK" 200
+    @blocked path /wp-admin/install.php* /wp-admin/setup-config.php* /wp-config.php* /wp-config-sample.php* /xmlrpc.php* /readme.html /license.txt /.git/* /.htaccess
+    respond @blocked 404
+    php_server
+}
